@@ -6,22 +6,22 @@ public record Transaction(
         Integer step,
         TransactionType type,
         BigDecimal amount,
-        TransactionCustomer source,
-        TransactionCustomer destination,
+        TransactionCustomer origin,
+        TransactionCustomer recipient,
         Boolean isFraud,
         Boolean isFlaggedFraud) {
 
     @Override
     public String toString() {
-        return "Transaction{" + "\n" +
-                "- step=" + step + "\n" +
-                "- type=" + type + "\n" +
-                "- amount=" + amount + "\n" +
-                "- source=" + source + "\n" +
-                "- destination=" + destination + "\n" +
-                "- isFraud=" + isFraud + "\n" +
-                "- isFlaggedFraud=" + isFlaggedFraud +
-                '}';
+        return "Transaction[" + 
+                "step=" + step +
+                ", type=" + type + 
+                ", amount=" + amount + 
+                ", origin=" + origin + 
+                ", recipient=" + recipient + 
+                ", isFraud=" + isFraud + 
+                ", isFlaggedFraud=" + isFlaggedFraud +
+                ']';
     }
 }
 
