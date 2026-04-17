@@ -9,11 +9,12 @@ import java.io.FileReader;
 import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Optional;
 
 public class TransactionIngestor {
 
-    public List<Transaction> readFile (String fileName) {
-        List<Transaction> transactions = new ArrayList<>();
+    public List<Transaction> readFile (String fileName) throws IllegalArgumentException {
+        List<Optional<Transaction>> transactions = new ArrayList<>();
 
         try (BufferedReader br = new BufferedReader(new FileReader(fileName))) {
             String line = br.readLine();
@@ -27,26 +28,29 @@ public class TransactionIngestor {
                 }
                 countLine++;
             }
+            return transactions.stream().flatMap(Optional::stream).toList();
         } catch (Exception e) {
-            throw new RuntimeException(e);
+            throw new RuntimeException("Error reading file: " +  fileName, e);
         }
-
-        return transactions;
     }
 
-    private Transaction parse(String line) {
+    private Optional<Transaction> parse(String line) {
         String[] values = line.split(",");
 
-        return new Transaction(
-                Integer.parseInt(values[0]),
-                TransactionType.valueOf(values[1]),
-                new BigDecimal(values[2]),
-                new TransactionCustomer(values[3], new BigDecimal(values[4]), new BigDecimal(values[5])),
-                new TransactionCustomer(values[6], new BigDecimal(values[7]), new BigDecimal(values[8])),
-                values[9].equals("1"),
-                values[10].equals("1")
-                );
+        try {
+            int step = Integer.parseInt(values[0]);
+            TransactionType type = TransactionType.valueOf(values[1]);
+            BigDecimal amount = new BigDecimal(values[2]);
+            TransactionCustomer origin = new TransactionCustomer(values[3], new BigDecimal(values[4]), new BigDecimal(values[5]));
+            TransactionCustomer recipient = new TransactionCustomer(values[6], new BigDecimal(values[7]), new BigDecimal(values[8]));
+            Boolean isFraud = values[9].equals("1");
+            Boolean isFlaggedFraud = values[10].equals("1");
 
+            return Optional.of(new Transaction(step, type, amount, origin, recipient, isFraud, isFlaggedFraud));
+        } catch (Exception e) {
+            System.out.println("Erro: " + line + " | " + e);
+            return Optional.empty();
+        }
     }
 
 }
