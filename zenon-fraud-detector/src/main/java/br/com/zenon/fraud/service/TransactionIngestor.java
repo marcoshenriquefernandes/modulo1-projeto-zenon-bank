@@ -1,4 +1,4 @@
-package br.com.zenon.fraud.service.ingestion;
+package br.com.zenon.fraud.service;
 
 import br.com.zenon.fraud.model.Transaction;
 import br.com.zenon.fraud.model.TransactionCustomer;
@@ -21,7 +21,7 @@ public class TransactionIngestor {
             int countLine = 0;
 
             while ((line = br.readLine()) != null) {
-                if (countLine < 1000) {
+                if (countLine < 50000) {
                     transactions.add(parse(line));
                 } else {
                     break;
@@ -54,3 +54,4 @@ public class TransactionIngestor {
     }
 
 }
+
