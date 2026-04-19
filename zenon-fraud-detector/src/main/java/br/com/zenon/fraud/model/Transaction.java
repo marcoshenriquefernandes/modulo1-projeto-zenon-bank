@@ -16,6 +16,7 @@ public record Transaction(
         Objects.requireNonNull(step);
         Objects.requireNonNull(type);
         Objects.requireNonNull(amount);
+        Objects.requireNonNull(origin);
         Objects.requireNonNull(recipient);
 
         if (step <= 0) {
