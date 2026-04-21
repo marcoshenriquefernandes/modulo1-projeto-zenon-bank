@@ -21,7 +21,7 @@ public class TransactionIngestor {
             int countLine = 0;
 
             while ((line = br.readLine()) != null) {
-                if (countLine < 50000) {
+                if (countLine < 100000) {
                     transactions.add(parse(line));
                 } else {
                     break;
