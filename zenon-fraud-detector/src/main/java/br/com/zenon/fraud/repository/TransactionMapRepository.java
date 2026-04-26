@@ -10,6 +10,10 @@ public class TransactionMapRepository implements TransactionRepository {
 
     private final Map<String, Transaction> transactions;
 
+    public TransactionMapRepository() {
+        transactions = Map.of();
+    }
+
     public TransactionMapRepository(List<Transaction> transactions) {
         Objects.requireNonNull(transactions);
         this.transactions = transactions
@@ -25,5 +29,10 @@ public class TransactionMapRepository implements TransactionRepository {
             }
         }
         return Optional.empty();
+    }
+
+    @Override
+    public void save(Transaction transaction) {
+        transactions.put(transaction.origin().name(), transaction);
     }
 }

@@ -10,6 +10,10 @@ public class TransactionListRepository implements TransactionRepository {
 
     private final List<Transaction> transactions;
 
+    public TransactionListRepository() {
+        transactions = List.of();
+    }
+
     public TransactionListRepository(List<Transaction> transactions) {
         Objects.requireNonNull(transactions);
         this.transactions = transactions;
@@ -23,5 +27,10 @@ public class TransactionListRepository implements TransactionRepository {
             }
         }
         return Optional.empty();
+    }
+
+    @Override
+    public void save(Transaction transaction) {
+        transactions.add(transaction);
     }
 }

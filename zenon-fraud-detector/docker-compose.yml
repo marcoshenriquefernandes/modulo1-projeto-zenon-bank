@@ -1,0 +1,13 @@
+services:
+  db.fraud_detector:
+    image: mysql:9
+    restart: always
+    environment:
+      MYSQL_ROOT_PASSWORD: 12345678
+      MYSQL_DATABASE: fraud_detector
+    ports:
+      - '3307:3306'
+    volumes:
+      - mysql.fraud_detector:/var/lib/mysql
+volumes:
+  mysql.fraud_detector:
